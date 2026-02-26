@@ -169,8 +169,19 @@ class Transaksi extends CI_Controller {
 			$tgl = $post['tgl'];
 			$tgl2 = date('Y-m-d', strtotime('+'.$post['lama'].' days', strtotime($tgl)));
 
-			$hasil_cart = array_values(unserialize($this->session->userdata('cart')));
-			foreach($hasil_cart as $isi)
+			$cart_session = $this->session->userdata('cart');
+
+if(!$cart_session){
+    $hasil_cart = [];
+} else {
+    $hasil_cart = unserialize($cart_session);
+    if(!is_array($hasil_cart)){
+        $hasil_cart = [];
+    }
+}
+
+$data = [];
+foreach($hasil_cart as $isi)
 			{
 				$data[] = array(
 					'pinjam_id'=>htmlentities($post['nopinjam']), 
@@ -431,78 +442,111 @@ class Transaksi extends CI_Controller {
 	}
 
 	public function buku_list()
-	{
-	?>
-		<table class="table table-striped">
-			<thead>
-				<tr>
-					<th>No</th>
-					<th>Title</th>
-					<th>Penerbit</th>
-					<th>Tahun</th>
-					<th>Aksi</th>
-				</tr>
-			</thead>
-			<tbody>
-			<?php $no=1;
-				foreach(array_values(unserialize($this->session->userdata('cart'))) as $items){?>
-				<tr>
-					<td><?= $no;?></td>
-					<td><?= $items['name'];?></td>
-					<td><?= $items['options']['penerbit'];?></td>
-					<td><?= $items['options']['thn'];?></td>
-					<td style="width:17%">
-					<a href="javascript:void(0)" id="delete_buku<?=$no;?>" data_<?=$no;?>="<?= $items['id'];?>" class="btn btn-danger btn-sm">
-						<i class="fa fa-trash"></i></a>
-					</td>
-				</tr>
-				<script>
-					$(document).ready(function(){
-						$("#delete_buku<?=$no;?>").click(function (e) {
-							$.ajax({
-								type: "POST",
-								url: "<?php echo base_url('transaksi/del_cart');?>",
-								data:'kode_buku='+$(this).attr("data_<?=$no;?>"),
-								beforeSend: function(){
-								},
-								success: function(html){
-									$("#tampil").html(html);
-								}
-							});
-						});
-					});
-				</script>
-			<?php $no++;}?>
-			</tbody>
-		</table>
-		<?php foreach(array_values(unserialize($this->session->userdata('cart'))) as $items){?>
-			<input type="hidden" value="<?= $items['id'];?>" name="idbuku[]">
-		<?php }?>
-		<div id="tampil"></div>
-	<?php
-	}
+{
+    $cart_session = $this->session->userdata('cart');
+
+    if(!$cart_session){
+        echo "<p style='color:red'>Keranjang kosong</p>";
+        return;
+    }
+
+    $cart = unserialize($cart_session);
+
+    if(!is_array($cart) || empty($cart)){
+        echo "<p style='color:red'>Keranjang kosong</p>";
+        return;
+    }
+?>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Title</th>
+                <th>Penerbit</th>
+                <th>Tahun</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+        <?php $no=1;
+        foreach($cart as $items){?>
+            <tr>
+                <td><?= $no;?></td>
+                <td><?= $items['name'];?></td>
+                <td><?= $items['options']['penerbit'];?></td>
+                <td><?= $items['options']['thn'];?></td>
+                <td style="width:17%">
+                    <a href="javascript:void(0)" id="delete_buku<?=$no;?>" 
+                       data-id="<?= $items['id'];?>" 
+                       class="btn btn-danger btn-sm">
+                        <i class="fa fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+
+            <script>
+            $("#delete_buku<?=$no;?>").click(function(){
+                $.post("<?= base_url('transaksi/del_cart');?>",
+                { buku_id: $(this).data("id") },
+                function(){
+                    $("#result_buku").load("<?= base_url('transaksi/buku_list');?>");
+                });
+            });
+            </script>
+        <?php $no++;}?>
+        </tbody>
+    </table>
+
+<?php
+}
 
 	public function del_cart()
-    {
-		error_reporting(0);
-        $id = $this->input->post('buku_id');
-        $index = $this->exists($id);
-        $cart = array_values(unserialize($this->session->userdata('cart')));
-        unset($cart[$index]);
-        $this->session->set_userdata('cart', serialize($cart));
-       // redirect('jual/tambah');
-		echo '<script>$("#result_buku").load("'.base_url('transaksi/buku_list').'");</script>';
+{
+    $cart_session = $this->session->userdata('cart');
+
+    if(!$cart_session){
+        return;
     }
 
+    $cart = unserialize($cart_session);
+
+    if(!is_array($cart)){
+        return;
+    }
+
+    $id = $this->input->post('buku_id');
+    $index = $this->exists($id);
+
+    if($index != -1){
+        unset($cart[$index]);
+        $cart = array_values($cart);
+        $this->session->set_userdata('cart', serialize($cart));
+    }
+
+    echo '<script>$("#result_buku").load("'.base_url('transaksi/buku_list').'");</script>';
+}
+
     private function exists($id)
-    {
-        $cart = array_values(unserialize($this->session->userdata('cart')));
-        for ($i = 0; $i < count($cart); $i ++) {
-            if ($cart[$i]['buku_id'] == $id) {
-                return $i;
-            }
-        }
+{
+    $cart_session = $this->session->userdata('cart');
+
+    if(!$cart_session){
         return -1;
     }
+
+    $cart = unserialize($cart_session);
+
+    if(!is_array($cart)){
+        return -1;
+    }
+
+    for ($i = 0; $i < count($cart); $i++) {
+        if ($cart[$i]['id'] == $id) {
+            return $i;
+        }
+    }
+
+    return -1;
+}
 
 }

@@ -17,92 +17,103 @@
                 </div>
 			    <!-- /.box-header -->
 			    <div class="box-body">
-                    <form action="<?php echo base_url('transaksi/prosespinjam');?>" method="POST" enctype="multipart/form-data">
-						
-						<div class="row">
-							<div class="col-sm-5">
-								<table class="table table-striped">
-									<tr style="background:yellowgreen">
-										<td colspan="3">Data Transaksi</td>
-									</tr>
-									<tr>
-										<td>No Peminjaman</td>
-										<td>:</td>
-										<td>
-											<input type="text" name="nopinjam" value="<?= $nop;?>" readonly class="form-control">
-										</td>
-									</tr>
-									<tr>
-										<td>Tgl Peminjaman</td>
-										<td>:</td>
-										<td>
-											<input type="date" value="<?= date('Y-m-d');?>" name="tgl" class="form-control">
-										</td>
-									</tr>
-									<tr>
-										<td>ID Anggota</td>
-										<td>:</td>
-										<td>
-											<div class="input-group">
-												<input type="text" class="form-control" required autocomplete="off" name="anggota_id" id="search-box" placeholder="Contoh ID Anggota : AG001" type="text" value="">
-												<span class="input-group-btn">
-													<a data-toggle="modal" data-target="#TableAnggota" class="btn btn-primary"><i class="fa fa-search"></i></a>
-												</span>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>Biodata</td>
-										<td>:</td>
-										<td>
-											<div id="result_tunggu"> <p style="color:red">* Belum Ada Hasil</p></div>
-											<div id="result"></div>
-										</td>
-									</tr>
-									<tr>
-										<td>Lama Peminjaman</td>
-										<td>:</td>
-										<td>
-											<input type="number" required placeholder="Lama Pinjam Contoh : 2 Hari (2)" name="lama" class="form-control">
-										</td>
-									</tr>
-								</table>
-							</div>
-							<div class="col-sm-7">
-								<table class="table table-striped">
-									<tr style="background:yellowgreen">
-										<td colspan="3">Pinjam Buku</td>
-									</tr>
-									<tr>
-										<td>Kode Buku</td>
-										<td>:</td>
-										<td>
-											<div class="input-group">
-												<input type="text" class="form-control" autocomplete="off" name="buku_id" id="buku-search" placeholder="Contoh ID Buku : BK001" type="text" value="">
-												<span class="input-group-btn">
-													<a data-toggle="modal" data-target="#TableBuku" class="btn btn-primary"><i class="fa fa-search"></i></a>
-												</span>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>Data Buku</td>
-										<td>:</td>
-										<td>
-											<div id="result_tunggu_buku"> <p style="color:red">* Belum Ada Hasil</p></div>
-											<div id="result_buku"></div>
-										</td>
-									</tr>
-								</table>
-							</div>
-						</div>
-                        <div class="pull-right">
-							<input type="hidden" name="tambah" value="tambah">
-                            <button type="submit" class="btn btn-primary btn-md">Submit</button> 
-                    </form>
-							<a href="<?= base_url('transaksi');?>" class="btn btn-danger btn-md">Kembali</a>
-						</div>
-		        </div>
+
+<form action="<?php echo base_url('transaksi/prosespinjam');?>" method="POST" enctype="multipart/form-data">
+
+<div class="row">
+
+<!-- ================= LEFT SIDE ================= -->
+<div class="col-md-5">
+<div class="modern-card">
+
+<h4 class="section-title">Data Transaksi</h4>
+
+<div class="form-group">
+<label>No Peminjaman</label>
+<input type="text" name="nopinjam" value="<?= $nop;?>" readonly class="form-control">
+</div>
+
+<div class="form-group">
+<label>Tgl Peminjaman</label>
+<input type="date" value="<?= date('Y-m-d');?>" name="tgl" class="form-control">
+</div>
+
+<div class="form-group">
+<label>ID Anggota</label>
+<div class="input-group">
+<input type="text" class="form-control" required autocomplete="off"
+name="anggota_id" id="search-box"
+placeholder="Contoh ID Anggota : AG001">
+<span class="input-group-btn">
+<a data-toggle="modal" data-target="#TableAnggota" class="btn btn-primary">
+<i class="fa fa-search"></i>
+</a>
+</span>
+</div>
+</div>
+
+<div class="form-group">
+<label>Biodata</label>
+<div id="result_tunggu">
+<p class="text-danger">* Belum Ada Hasil</p>
+</div>
+<div id="result"></div>
+</div>
+
+<div class="form-group">
+<label>Lama Peminjaman</label>
+<input type="number" required
+placeholder="Lama Pinjam Contoh : 2 Hari (2)"
+name="lama" class="form-control">
+</div>
+
+</div>
+</div>
+
+<!-- ================= RIGHT SIDE ================= -->
+<div class="col-md-7">
+<div class="modern-card">
+
+<h4 class="section-title">Pinjam Buku</h4>
+
+<div class="form-group">
+<label>Kode Buku</label>
+<div class="input-group">
+<input type="text" class="form-control"
+autocomplete="off"
+name="buku_id"
+id="buku-search"
+placeholder="Contoh ID Buku : BK001">
+<span class="input-group-btn">
+<a data-toggle="modal" data-target="#TableBuku" class="btn btn-primary">
+<i class="fa fa-search"></i>
+</a>
+</span>
+</div>
+</div>
+
+<div class="form-group">
+<label>Data Buku</label>
+<div id="result_tunggu_buku">
+<p class="text-danger">* Belum Ada Hasil</p>
+</div>
+<div id="result_buku"></div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="text-right" style="margin-top:20px;">
+<input type="hidden" name="tambah" value="tambah">
+<button type="submit" class="btn btn-primary btn-md">Submit</button>
+<a href="<?= base_url('transaksi');?>" class="btn btn-danger btn-md">Kembali</a>
+</div>
+
+</form>
+
+</div>
 	        </div>
 	    </div>
     </div>

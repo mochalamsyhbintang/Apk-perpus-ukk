@@ -4,6 +4,13 @@
     <!-- sidebar: style can be found in sidebar.less -->
     <section class="sidebar">
       <!-- Sidebar user panel -->
+       <div class="sidebar-brand">
+    <div class="brand-logo"></div>
+    <div class="brand-text">
+        <h4>Perpustakaan</h4>
+        <span>Digital System</span>
+    </div>
+</div>
       <div class="user-panel">
         <div class="pull-left image">
           <?php

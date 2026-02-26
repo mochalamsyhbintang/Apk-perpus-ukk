@@ -104,22 +104,38 @@
 										}
 									?>
 								</td>
-                                <td>
-                                    <?php if($this->session->userdata('level') == 'Petugas'){ ?>
-                                        <a href="<?= base_url('transaksi/detailpinjam/'.$isi['pinjam_id']);?>" 
-                                            class="btn btn-primary btn-sm" title="detail pinjam">
-                                            <i class="fa fa-eye"></i></button></a>
+                               <td>
+<?php if($this->session->userdata('level') == 'Petugas'){ ?>
 
-                                        <a href="<?= base_url('transaksi/prosespinjam?pinjam_id='.$isi['pinjam_id']);?>" 
-                                            onclick="return confirm('Anda yakin Peminjaman Ini akan dihapus ?');" 
-                                            class="btn btn-danger btn-sm" title="hapus pinjam">
-                                            <i class="fa fa-trash"></i></a>
-                                    <?php }else{?>
-                                        <a href="<?= base_url('transaksi/detailpinjam/'.$isi['pinjam_id']);?>" 
-                                            class="btn btn-primary btn-sm" title="detail pinjam">
-                                            <i class="fa fa-eye"></i> Detail Pinjam</a>
-                                    <?php }?>
-                                </td>
+    <!-- Detail -->
+    <a href="<?= base_url('transaksi/detailpinjam/'.$isi['pinjam_id']);?>" 
+        class="btn btn-primary btn-sm" title="detail pinjam">
+        <i class="fa fa-eye"></i>
+    </a>
+
+    <!-- Hapus dengan Modern Confirm -->
+    <a href="<?= base_url('transaksi/prosespinjam?pinjam_id='.$isi['pinjam_id']);?>" 
+       onclick="event.preventDefault();
+                modernConfirm('Anda yakin Peminjaman ini akan dihapus?',
+                function(result){
+                    if(result){
+                        window.location.href='<?= base_url('transaksi/prosespinjam?pinjam_id='.$isi['pinjam_id']);?>';
+                    }
+                });"
+       class="btn btn-danger btn-sm"
+       title="hapus pinjam">
+       <i class="fa fa-trash"></i>
+    </a>
+
+<?php }else{ ?>
+
+    <a href="<?= base_url('transaksi/detailpinjam/'.$isi['pinjam_id']);?>" 
+        class="btn btn-primary btn-sm" title="detail pinjam">
+        <i class="fa fa-eye"></i> Detail Pinjam
+    </a>
+
+<?php }?>
+</td>
                             </tr>
                         <?php $no++;}?>
                         </tbody>
