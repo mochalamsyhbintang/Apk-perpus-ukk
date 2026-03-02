@@ -58,41 +58,49 @@
                                     <label>Tahun Buku</label>
                                     <input type="number" class="form-control" value="<?= $buku->thn_buku;?>" name="thn" placeholder="Tahun Buku : 2019">
                                 </div>
-								
                             </div>
+
                             <div class="col-sm-6">
 								
 								<div class="form-group">
                                     <label>Jumlah Buku</label>
                                     <input type="number" class="form-control" value="<?= $buku->jml;?>" name="jml" placeholder="Jumlah buku : 12">
 								</div>
+
                                 <div class="form-group">
 								<label>Sampul <small style="color:green">(gambar) * opsional</small></label>
 									<input type="file" accept="image/*" name="gambar">
 
-									<?php if(!empty($buku->sampul !== "0")){?>
+									<?php 
+									if(!empty($buku->sampul) && $buku->sampul != "0" 
+									   && file_exists(FCPATH.'assets_style/image/buku/'.$buku->sampul)){?>
 									<br/>
 									<a href="<?= base_url('assets_style/image/buku/'.$buku->sampul);?>" target="_blank">
 										<img src="<?= base_url('assets_style/image/buku/'.$buku->sampul);?>" style="width:70px;height:70px;" class="img-responsive">
 									</a>
 									<?php }else{ echo '<br/><p style="color:red">* Tidak ada Sampul</p>';}?>
 								</div>
+
                                 <div class="form-group">
 								<label>Lampiran Buku <small style="color:green">(pdf) * ganti opsional</small></label>
                                     <input type="file" accept="application/pdf" name="lampiran">
                                     <br>
-									<?php if(!empty($buku->lampiran !== "0")){?>
+									<?php 
+									if(!empty($buku->lampiran) && $buku->lampiran != "0" 
+									   && file_exists(FCPATH.'assets_style/image/buku/'.$buku->lampiran)){?>
 									<a href="<?= base_url('assets_style/image/buku/'.$buku->lampiran);?>" class="btn btn-primary btn-md" target="_blank">
 										<i class="fa fa-download"></i> Sample Buku
 									</a>
 									<?php  }else{ echo '<br/><p style="color:red">* Tidak ada Lampiran</p>';}?>
                                 </div>
+
                                 <div class="form-group">
                                     <label>Keterangan Lainnya</label>
                                     <textarea class="form-control" name="ket" id="summernotehal" style="height:120px"><?= $buku->isi;?></textarea>
                                 </div>
                             </div>
                         </div>
+
                         <div class="pull-right">
 							<input type="hidden" name="gmbr" value="<?= $buku->sampul;?>">
 							<input type="hidden" name="lamp" value="<?= $buku->lampiran;?>">
@@ -101,6 +109,7 @@
                     </form>
                             <a href="<?= base_url('data');?>" class="btn btn-danger btn-md">Kembali</a>
                         </div>
+
 		        </div>
 	        </div>
 	    </div>

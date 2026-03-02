@@ -98,7 +98,7 @@ class Data extends CI_Controller {
         
 			$buku = $this->M_Admin->get_tableid_edit('tbl_buku','id_buku',htmlentities($this->input->get('buku_id')));
 			
-			$sampul = './assets/image/buku/'.$buku->sampul;
+			$sampul = './assets_style/image/buku/'.$buku->sampul;
 			if(file_exists($sampul))
 			{
 				unlink($sampul);
@@ -220,7 +220,7 @@ class Data extends CI_Controller {
 
 				if ($this->upload->do_upload('gambar')) {
 					$this->upload->data();
-					$gambar = './assets/image/buku/'.htmlentities($post['gmbr']);
+					$gambar = './assets_style/image/buku/'.htmlentities($post['gmbr']);
 					if(file_exists($gambar)) {
 						unlink($gambar);
 					}

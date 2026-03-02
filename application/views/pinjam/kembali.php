@@ -20,7 +20,7 @@
 						<div class="row">
 							<div class="col-sm-5">
 								<table class="table table-striped">
-									<tr style="background:yellowgreen">
+									<tr style="background:#0F172A;color:white; font-weight:600;">
 										<td colspan="3">Data Transaksi</td>
 									</tr>
 									<tr>
@@ -104,7 +104,7 @@
 							</div>
 							<div class="col-sm-7">
 								<table class="table table-striped">
-									<tr style="background:yellowgreen">
+									<tr style="background:#0F172A; color:white; font-weight:600;">
 										<td colspan="3">Pinjam Buku</td>
 									</tr>
 									<tr>
@@ -232,7 +232,7 @@
 </div>
 <div id="modal_body" class="modal-body fileSelection1">
 	<table class="table table-striped">
-		<tr style="background:yellowgreen">
+		<tr style="background:#0F172A; color:white; font-weight:600;">
 			<td colspan="3">Data Peminjaman Buku</td>
 		</tr>
 		<tr>

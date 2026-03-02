@@ -1,4 +1,21 @@
 <?php if(! defined('BASEPATH')) exit('No direct script acess allowed');?>
+<style>
+/* FIX MODAL AGAR TIDAK TEMBUS BORDER */
+.modal-content{
+    border-radius:8px;
+    overflow:hidden;
+}
+.modal-body{
+    overflow-x:auto;
+}
+.table{
+    width:100% !important;
+}
+.dataTables_wrapper{
+    width:100%;
+    overflow-x:auto;
+}
+</style>
 <div class="content-wrapper">
   <section class="content-header">
     <h1>

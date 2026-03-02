@@ -65,7 +65,9 @@
                     <!-- SAMPUL -->
                     <td>
                       <center>
-                        <?php if(!empty($isi['sampul'] !== "0")){?>
+                        <?php 
+                        if(!empty($isi['sampul']) && $isi['sampul'] != "0" 
+                           && file_exists(FCPATH.'assets_style/image/buku/'.$isi['sampul'])){?>
                           <img src="<?php echo base_url();?>assets_style/image/buku/<?php echo $isi['sampul'];?>"
                                class="img-responsive"
                                style="height:auto;width:100px;"/>
