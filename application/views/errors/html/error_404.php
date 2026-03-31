@@ -95,6 +95,7 @@ font-weight:600;
 letter-spacing:6px;
 background:linear-gradient(90deg,#38bdf8,#60a5fa);
 -webkit-background-clip:text;
+background-clip: text;
 -webkit-text-fill-color:transparent;
 }
 
