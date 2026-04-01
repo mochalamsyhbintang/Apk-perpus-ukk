@@ -1,5 +1,13 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
+/**
+ * @property CI_Loader $load
+ * @property CI_DB $db
+ * @property CI_Session $session
+ * @property CI_Input $input
+ *  * @property CI_URI $uri
+ * @property CI_Form_validation $form_validation
+ */
 
 class Data extends CI_Controller {
 	function __construct(){
@@ -137,28 +145,27 @@ class Data extends CI_Controller {
 				'tgl_masuk' => date('Y-m-d H:i:s')
 			);
 
-			$this->load->library('upload',$config);
 			if(!empty($_FILES['gambar']['name']))
-			{
-				// setting konfigurasi upload
-				$config['upload_path'] = './assets_style/image/buku/';
-				$config['allowed_types'] = 'gif|jpg|jpeg|png'; 
-				$config['encrypt_name'] = TRUE; //nama yang terupload nantinya
-				// load library upload
-				$this->load->library('upload',$config);
-				$this->upload->initialize($config);
+{
+    // setting konfigurasi upload
+    $config['upload_path']   = './assets_style/image/buku/';
+    $config['allowed_types'] = 'gif|jpg|jpeg|png'; 
+    $config['encrypt_name']  = TRUE; // nama random
 
-				if ($this->upload->do_upload('gambar')) {
-					$this->upload->data();
-					$file1 = array('upload_data' => $this->upload->data());
-					$this->db->set('sampul', $file1['upload_data']['file_name']);
-				}else{
-					$this->session->set_flashdata('pesan','<div id="notifikasi"><div class="alert alert-success">
-							<p> Edit Buku Gagal !</p>
-						</div></div>');
-					redirect(base_url('data')); 
-				}
-			}
+    // load library upload
+    $this->load->library('upload', $config);
+    $this->upload->initialize($config);
+
+    if ($this->upload->do_upload('gambar')) {
+        $file1 = array('upload_data' => $this->upload->data());
+        $this->db->set('sampul', $file1['upload_data']['file_name']);
+    }else{
+        $this->session->set_flashdata('pesan','<div id="notifikasi"><div class="alert alert-success">
+                <p> Edit Buku Gagal !</p>
+            </div></div>');
+        redirect(base_url('data')); 
+    }
+}
 
 			if(!empty($_FILES['lampiran']['name']))
 			{

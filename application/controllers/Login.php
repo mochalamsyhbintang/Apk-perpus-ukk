@@ -1,6 +1,10 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
-
+/**
+ * @property CI_Loader $load
+ * @property CI_DB $db
+ * @property CI_Session $session
+ */
 class Login extends CI_Controller {
 	function __construct(){
 	 parent::__construct();
@@ -32,29 +36,37 @@ class Login extends CI_Controller {
 	}
 
     public function auth()
+{
+    // ambil input + bersihin
+    $user = trim($this->input->post('user', TRUE));
+    $pass = trim($this->input->post('pass', TRUE));
+
+    // hilangkan karakter aneh (biar gak ada \ lagi)
+    $pass = str_replace("\\", "", $pass);
+
+    // gunakan query builder (AMAN)
+    $this->db->where('user', $user);
+    $this->db->where('pass', md5($pass));
+    $proses_login = $this->db->get('tbl_login');
+
+    if($proses_login->num_rows() > 0)
     {
-        $user = htmlspecialchars($this->input->post('user',TRUE),ENT_QUOTES);
-        $pass = htmlspecialchars($this->input->post('pass',TRUE),ENT_QUOTES);
-        // auth
-        $proses_login = $this->db->query("SELECT * FROM tbl_login WHERE user='$user' AND pass = md5('$pass')");
-        $row = $proses_login->num_rows();
-        if($row > 0)
-        {
-            $hasil_login = $proses_login->row_array();
+        $hasil_login = $proses_login->row_array();
 
-            // create session
-            $this->session->set_userdata('masuk_perpus',TRUE);
-            $this->session->set_userdata('level',$hasil_login['level']);
-            $this->session->set_userdata('ses_id',$hasil_login['id_login']);
-            $this->session->set_userdata('anggota_id',$hasil_login['anggota_id']);
+        // session
+        $this->session->set_userdata('masuk_perpus', TRUE);
+        $this->session->set_userdata('level', $hasil_login['level']);
+        $this->session->set_userdata('ses_id', $hasil_login['id_login']);
+        $this->session->set_userdata('anggota_id', $hasil_login['anggota_id']);
 
-            echo '<script>window.location="'.base_url().'dashboard";</script>';
-        }else{
-
-          $this->session->set_flashdata('error', 'Username atau Password salah!');
-redirect('login');
-        }
+        redirect('dashboard');
     }
+    else
+    {
+        $this->session->set_flashdata('error', 'Username atau Password salah!');
+        redirect('login');
+    }
+}
 
     public function logout()
     {
