@@ -33,7 +33,8 @@
         <div class="login-header">
     <img src="<?= base_url('assets_style/image/book.png'); ?>" 
          alt="Logo Perpustakaan" 
-         class="logo-img">
+         class="logo-img"
+          style="width:110px; height:auto;">>
 
     <h1>Perpustakaan</h1>
     <p>Sistem Informasi Digital</p>
